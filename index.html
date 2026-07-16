@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <title>Curiosity Island</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-root"></div>
+
+      <div id="touch-controls" class="hidden">
+        <div class="dpad">
+          <button id="dpad-up" class="dpad-btn dpad-up" aria-label="Up">▲</button>
+          <button id="dpad-left" class="dpad-btn dpad-left" aria-label="Left">◀</button>
+          <button id="dpad-right" class="dpad-btn dpad-right" aria-label="Right">▶</button>
+          <button id="dpad-down" class="dpad-btn dpad-down" aria-label="Down">▼</button>
+        </div>
+        <button id="interact-btn" class="interact-btn">✦</button>
+      </div>
+
+      <button id="journal-toggle" class="journal-toggle hidden">📖 Journal</button>
+
+      <div id="avatar-overlay" class="overlay hidden">
+        <div class="panel">
+          <h1>Welcome, Castaway</h1>
+          <p class="subtitle">Before you set foot on Curiosity Island, tell us who you are.</p>
+          <label class="field-label" for="avatar-name">Your name</label>
+          <input id="avatar-name" type="text" maxlength="20" placeholder="e.g. Brandon" autocomplete="off" />
+          <label class="field-label">Pick your color</label>
+          <div id="color-swatches" class="swatches"></div>
+          <button id="avatar-submit" class="primary-btn" disabled>Set Sail</button>
+        </div>
+      </div>
+
+      <div id="prompt-overlay" class="overlay hidden">
+        <div class="panel prompt-panel">
+          <div id="prompt-layer-tag" class="layer-tag"></div>
+          <h2 id="prompt-location-name"></h2>
+          <p id="prompt-flavor" class="flavor"></p>
+          <p id="prompt-question" class="question"></p>
+          <textarea id="prompt-answer" rows="6" placeholder="Take your time..."></textarea>
+          <div class="btn-row">
+            <button id="prompt-skip" class="secondary-btn">Not now</button>
+            <button id="prompt-submit" class="primary-btn" disabled>Save reflection</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="revisit-overlay" class="overlay hidden">
+        <div class="panel prompt-panel">
+          <div id="revisit-layer-tag" class="layer-tag"></div>
+          <h2 id="revisit-location-name"></h2>
+          <p class="flavor">You've already reflected here.</p>
+          <p id="revisit-question" class="question"></p>
+          <p id="revisit-answer" class="answer-readback"></p>
+          <div class="btn-row">
+            <button id="revisit-close" class="primary-btn">Continue exploring</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="journal-overlay" class="overlay hidden">
+        <div class="panel journal-panel">
+          <div class="journal-header">
+            <h1 id="journal-avatar-name"></h1>
+            <button id="journal-close" class="close-btn" aria-label="Close">✕</button>
+          </div>
+          <p class="subtitle">Your character sheet — built from what you've discovered so far.</p>
+          <div id="journal-layers"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
